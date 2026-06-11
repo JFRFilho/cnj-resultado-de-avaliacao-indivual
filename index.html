@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultado da Avaliação Individual de Desempenho</title>
+
+  <style>
+    :root {
+      --azul-cnj: #082943;
+      --azul-claro: #2aa8d6;
+      --dourado: #c9a646;
+      --cinza-bg: #f1f1f1;
+      --cinza-texto: #4a5568;
+      --verde: #1f8a5b;
+      --amarelo: #d89b00;
+      --vermelho: #c0392b;
+      --branco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: var(--cinza-bg);
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    header {
+      color: white;
+      background: #082943;
+    }
+
+    .barra-superior {
+      background: #2aa8d6;
+      color: white;
+      font-size: 14px;
+    }
+
+    .barra-conteudo,
+    .hero-conteudo,
+    .menu-conteudo {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .barra-conteudo {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .links-rapidos,
+    .idiomas,
+    .redes {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .links-rapidos span,
+    .idiomas span,
+    .redes span {
+      color: white;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .redes span {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+      border-radius: 4px;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .separador {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .hero-cnj {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(8, 41, 67, 0.82), rgba(8, 41, 67, 0.50)),
+        linear-gradient(135deg, #394a55 0%, #6f808a 42%, #284b5d 43%, #22475a 100%);
+    }
+
+    .hero-cnj::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(105deg, rgba(255,255,255,.18) 0 2px, transparent 2px 92px),
+        repeating-linear-gradient(12deg, rgba(0,0,0,.20) 0 2px, transparent 2px 130px);
+      opacity: 0.45;
+    }
+
+    .hero-conteudo {
+      position: relative;
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 24px 0;
+    }
+
+    .marca-cnj {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 280px;
+    }
+
+    .logo-cnj {
+      display: block;
+      width: 250px;
+      max-width: 100%;
+      height: auto;
+      background: white;
+      border-radius: 4px;
+      padding: 8px;
+    }
+
+    .busca-cnj {
+      position: relative;
+      flex: 0 1 400px;
+    }
+
+    .busca-cnj input {
+      width: 100%;
+      height: 42px;
+      border: 0;
+      border-radius: 999px;
+      padding: 0 48px 0 18px;
+      color: #1f2937;
+      font-size: 14px;
+      outline: none;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .busca-cnj button {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      width: 32px;
+      height: 32px;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #24465f;
+      cursor: pointer;
+    }
+
+    .busca-cnj button::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border: 1.8px solid #24465f;
+      border-radius: 50%;
+    }
+
+    .busca-cnj button::after {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 20px;
+      width: 8px;
+      height: 2px;
+      background: #24465f;
+      transform: rotate(45deg);
+      transform-origin: left center;
+    }
+
+    .menu-cnj {
+      background: #082943;
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .menu-conteudo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      min-height: 32px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .menu-conteudo::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu-conteudo a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .menu-conteudo a::after {
+      content: "";
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-left: 8px;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid white;
+      vertical-align: middle;
+    }
+
+    .titulo-painel {
+      background: white;
+      border-bottom: 1px solid #d9e3ec;
+    }
+
+    .titulo-painel-conteudo {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 26px 0 8px;
+    }
+
+    .orgao {
+      color: #2aa8d6;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--azul-cnj);
+    }
+
+    .subtitulo {
+      margin-top: 8px;
+      font-size: 16px;
+      color: var(--cinza-texto);
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 30px 0 36px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--branco);
+      padding: 22px;
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(8, 41, 67, 0.08);
+      border-left: 5px solid var(--azul-claro);
+    }
+
+    .card span {
+      font-size: 13px;
+      color: var(--cinza-texto);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 28px;
+      color: var(--azul-cnj);
+    }
+
+    .secao {
+      background: white;
+      border-radius: 4px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(8, 41, 67, 0.08);
+      margin-bottom: 28px;
+    }
+
+    .secao-cabecalho {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .secao h2 {
+      display: inline-block;
+      background: var(--azul-cnj);
+      font-size: 18px;
+      color: white;
+      margin-bottom: 0;
+      padding: 8px 16px;
+      border-bottom: 0;
+    }
+
+    .localizacao {
+      color: var(--azul-cnj);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+    }
+
+    th {
+      background: #eef4fa;
+      color: var(--azul-cnj);
+      text-align: left;
+      font-size: 13px;
+      text-transform: uppercase;
+      padding: 14px;
+    }
+
+    td {
+      padding: 15px 14px;
+      border-bottom: 1px solid #e5eaf0;
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background: #f8fbfd;
+    }
+
+    .nota {
+      font-weight: 700;
+      color: var(--azul-cnj);
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .excelente {
+      background: #e6f6ef;
+      color: var(--verde);
+    }
+
+    .bom {
+      background: #fff3d6;
+      color: var(--amarelo);
+    }
+
+    .atencao {
+      background: #fdecea;
+      color: var(--vermelho);
+    }
+
+    .cartorio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .cartorio {
+      border: 1px solid #e1e7ef;
+      border-radius: 4px;
+      padding: 20px;
+      background: #fbfdff;
+    }
+
+    .cartorio h3 {
+      color: var(--azul-cnj);
+      margin-bottom: 10px;
+    }
+
+    .barra {
+      height: 10px;
+      background: #e5eaf0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .barra div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--azul-claro), var(--dourado));
+    }
+
+    .ranking-cartorio {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e1e7ef;
+    }
+
+    .ranking-cartorio h4 {
+      color: var(--azul-cnj);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .ranking-cartorio ol {
+      list-style: none;
+    }
+
+    .ranking-cartorio li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .ranking-cartorio li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .posicao {
+      color: var(--azul-cnj);
+      font-weight: 800;
+    }
+
+    .colaborador strong {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #1f2937;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .nota-colaborador {
+      flex: 0 0 auto;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eef4fa;
+      color: var(--azul-cnj);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .colaborador span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--cinza-texto);
+    }
+
+    .colaborador strong .nota-colaborador {
+      display: inline-flex;
+      margin-top: 0;
+    }
+
+    footer {
+      text-align: center;
+      color: #718096;
+      font-size: 13px;
+      padding: 24px;
+    }
+
+    @media (max-width: 1100px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cartorio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      main {
+        padding: 24px 0 30px;
+      }
+
+      .barra-conteudo {
+        min-height: auto;
+        padding: 14px 0;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-conteudo {
+        min-height: auto;
+        padding: 24px 0;
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+
+      .marca-cnj {
+        justify-content: center;
+      }
+
+      .busca-cnj {
+        width: min(100%, 440px);
+        flex-basis: auto;
+      }
+
+      .menu-conteudo {
+        justify-content: flex-start;
+        min-height: 44px;
+        padding: 0 4px;
+      }
+
+      .cards, .cartorio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .barra-conteudo,
+      .hero-conteudo,
+      .menu-conteudo,
+      .titulo-painel-conteudo,
+      main {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .links-rapidos,
+      .idiomas,
+      .redes {
+        justify-content: center;
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .hero-conteudo {
+        padding: 20px 0;
+      }
+
+      .marca-cnj {
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .orgao {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      h1 {
+        font-size: 24px;
+        line-height: 1.18;
+      }
+
+      .subtitulo {
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .logo-cnj {
+        width: 210px;
+      }
+
+      .busca-cnj input {
+        height: 40px;
+      }
+
+      .menu-conteudo a {
+        font-size: 14px;
+      }
+
+      .cards {
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .card {
+        padding: 18px;
+        border-radius: 4px;
+      }
+
+      .card strong {
+        font-size: 24px;
+      }
+
+      .secao {
+        padding: 18px 14px;
+        border-radius: 4px;
+      }
+
+      .secao h2 {
+        font-size: 16px;
+      }
+
+      .cartorio {
+        padding: 16px 14px;
+        border-radius: 4px;
+      }
+
+      .ranking-cartorio li {
+        grid-template-columns: 34px 1fr;
+        gap: 8px;
+      }
+
+      .colaborador strong {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .nota-colaborador {
+        width: max-content;
+      }
+
+      footer {
+        padding: 20px 14px;
+        line-height: 1.4;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="barra-superior">
+    <div class="barra-conteudo">
+      <div class="links-rapidos">
+        <span>Transparência e Prestação de Contas</span>
+        <span class="separador" aria-hidden="true"></span>
+        <span>Ouvidoria</span>
+      </div>
+
+      <div class="idiomas" aria-label="Idiomas">
+        <span>PT</span>
+        <span>EN</span>
+        <span>ES</span>
+      </div>
+
+      <div class="redes" aria-label="Redes sociais">
+        <span>IG</span>
+        <span>YT</span>
+        <span>in</span>
+        <span>X</span>
+        <span>f</span>
+        <span>Fl</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-cnj">
+    <div class="hero-conteudo">
+      <div class="marca-cnj">
+        <img class="logo-cnj" src="img/cnj.jpg" alt="Logo do Conselho Nacional de Justiça" />
+      </div>
+
+      <form class="busca-cnj">
+        <input type="search" placeholder="Pesquisar..." aria-label="Pesquisar" />
+        <button type="submit" aria-label="Pesquisar"></button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="menu-cnj" aria-label="Menu principal">
+    <div class="menu-conteudo">
+      <a href="#">O CNJ</a>
+      <a href="#">Gestão da Justiça</a>
+      <a href="#">Programas e Ações</a>
+      <a href="#">Publicações e Pesquisas</a>
+      <a href="#">Sistemas e Serviços</a>
+      <a href="#">Comunicação e Eventos</a>
+    </div>
+  </nav>
+</header>
+
+<section class="titulo-painel">
+  <div class="titulo-painel-conteudo">
+    <div class="orgao">Conselho Nacional de Justiça</div>
+    <h1>Resultado da Avaliação Individual de Desempenho</h1>
+    <p class="subtitulo">Painel consolidado de colaboradores avaliados por serventia extrajudicial</p>
+  </div>
+</section>
+
+<main>
+
+  <section class="cards">
+    <div class="card">
+      <span>Total de Colaboradores</span>
+      <strong>18</strong>
+    </div>
+
+    <div class="card">
+      <span>Média Geral</span>
+      <strong>87,4</strong>
+    </div>
+
+    <div class="card">
+      <span>Melhor Desempenho</span>
+      <strong>4º Ofício de Registro de Imóveis e Protesto</strong>
+    </div>
+
+    <div class="card">
+      <span>Índice de Participação</span>
+      <strong>98%</strong>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="secao-cabecalho">
+      <h2>Resumo por Cartório</h2>
+      <span class="localizacao">Cidade: Manaus | Estado: Amazonas</span>
+    </div>
+
+    <div class="cartorio-grid">
+      <div class="cartorio">
+        <h3>1º Ofício de Registro de Imóveis e Protesto</h3>
+        <p>Colaboradores: 3</p>
+        <div class="barra"><div style="width:92%"></div></div>
+        <div class="ranking-cartorio">
+          <h4>Classificação Geral dos Colaboradores</h4>
+          <ol>
+            <li>
+              <span class="posicao">1º</span>
+              <span class="colaborador">
+                <strong>Demerson Bezerra da Silva Melo <span class="nota-colaborador">Nota: 9</span></strong>
+                <span>Melhor desempenho</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">2º</span>
+              <span class="colaborador">
+                <strong>João Ferreira Ramos Filho <span class="nota-colaborador">Nota: 7</span></strong>
+                <span>Desempenho mediano</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">3º</span>
+              <span class="colaborador">
+                <strong>Arlison da Costa Araújo <span class="nota-colaborador">Nota: 3</span></strong>
+                <span>Pior desempenho</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="cartorio">
+        <h3>2º Ofício de Registro de Imóveis e Protesto</h3>
+        <p>Colaboradores: 3</p>
+        <div class="barra"><div style="width:88%"></div></div>
+        <div class="ranking-cartorio">
+          <h4>Classificação Geral dos Colaboradores</h4>
+          <ol>
+            <li>
+              <span class="posicao">1º</span>
+              <span class="colaborador">
+                <strong>Lucas Henrique Martins <span class="nota-colaborador">Nota: 9</span></strong>
+                <span>Melhor desempenho</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">2º</span>
+              <span class="colaborador">
+                <strong>Camila Rocha Menezes <span class="nota-colaborador">Nota: 7</span></strong>
+                <span>Desempenho mediano</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">3º</span>
+              <span class="colaborador">
+                <strong>Eduardo Silva Campos <span class="nota-colaborador">Nota: 4</span></strong>
+                <span>Pior desempenho</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="cartorio">
+        <h3>3º Ofício de Registro de Imóveis e Protesto</h3>
+        <p>Colaboradores: 3</p>
+        <div class="barra"><div style="width:85%"></div></div>
+        <div class="ranking-cartorio">
+          <h4>Classificação Geral dos Colaboradores</h4>
+          <ol>
+            <li>
+              <span class="posicao">1º</span>
+              <span class="colaborador">
+                <strong>Beatriz Fernandes Souza <span class="nota-colaborador">Nota: 8</span></strong>
+                <span>Melhor desempenho</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">2º</span>
+              <span class="colaborador">
+                <strong>Gustavo Pereira Lima <span class="nota-colaborador">Nota: 6</span></strong>
+                <span>Desempenho mediano</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">3º</span>
+              <span class="colaborador">
+                <strong>Renata Alves Barros <span class="nota-colaborador">Nota: 5</span></strong>
+                <span>Pior desempenho</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="cartorio">
+        <h3>4º Ofício de Registro de Imóveis e Protesto</h3>
+        <p>Colaboradores: 3</p>
+        <div class="barra"><div style="width:84%"></div></div>
+        <div class="ranking-cartorio">
+          <h4>Classificação Geral dos Colaboradores</h4>
+          <ol>
+            <li>
+              <span class="posicao">1º</span>
+              <span class="colaborador">
+                <strong>Thiago Oliveira Reis <span class="nota-colaborador">Nota: 9</span></strong>
+                <span>Melhor desempenho</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">2º</span>
+              <span class="colaborador">
+                <strong>Ana Clara Ribeiro <span class="nota-colaborador">Nota: 7</span></strong>
+                <span>Desempenho mediano</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">3º</span>
+              <span class="colaborador">
+                <strong>Marcelo Viana Lopes <span class="nota-colaborador">Nota: 4</span></strong>
+                <span>Pior desempenho</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="cartorio">
+        <h3>5º Ofício de Registro de Imóveis</h3>
+        <p>Colaboradores: 3</p>
+        <div class="barra"><div style="width:89%"></div></div>
+        <div class="ranking-cartorio">
+          <h4>Classificação Geral dos Colaboradores</h4>
+          <ol>
+            <li>
+              <span class="posicao">1º</span>
+              <span class="colaborador">
+                <strong>Juliana Moura Batista <span class="nota-colaborador">Nota: 8</span></strong>
+                <span>Melhor desempenho</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">2º</span>
+              <span class="colaborador">
+                <strong>Felipe Andrade Moreira <span class="nota-colaborador">Nota: 6</span></strong>
+                <span>Desempenho mediano</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">3º</span>
+              <span class="colaborador">
+                <strong>Larissa Monteiro Castro <span class="nota-colaborador">Nota: 6</span></strong>
+                <span>Pior desempenho</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="cartorio">
+        <h3>6º Ofício de Registro de Imóveis</h3>
+        <p>Colaboradores: 3</p>
+        <div class="barra"><div style="width:83%"></div></div>
+        <div class="ranking-cartorio">
+          <h4>Classificação Geral dos Colaboradores</h4>
+          <ol>
+            <li>
+              <span class="posicao">1º</span>
+              <span class="colaborador">
+                <strong>Mariana Costa Almeida <span class="nota-colaborador">Nota: 9</span></strong>
+                <span>Melhor desempenho</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">2º</span>
+              <span class="colaborador">
+                <strong>Rafael Nunes Carvalho <span class="nota-colaborador">Nota: 7</span></strong>
+                <span>Desempenho mediano</span>
+              </span>
+            </li>
+            <li>
+              <span class="posicao">3º</span>
+              <span class="colaborador">
+                <strong>Patrícia Lima Duarte <span class="nota-colaborador">Nota: 4</span></strong>
+                <span>Pior desempenho</span>
+              </span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Relatório institucional de apresentação de resultados — Avaliação Individual de Desempenho
+</footer>
+
+<script>
+  const destinoCnj = "https://www.cnj.jus.br/";
+  const chaveRedirecionamento = "abrirCnjAposAtualizar";
+
+  if (sessionStorage.getItem(chaveRedirecionamento) === "1") {
+    sessionStorage.removeItem(chaveRedirecionamento);
+    window.location.href = destinoCnj;
+  }
+
+  function atualizarEAbrirCnj(event) {
+    event.preventDefault();
+    sessionStorage.setItem(chaveRedirecionamento, "1");
+    window.location.reload();
+  }
+
+  document.addEventListener("click", function (event) {
+    const elementoClicavel = event.target.closest(
+      "a, button, input[type='button'], input[type='submit'], input[type='reset'], [role='button']"
+    );
+
+    if (elementoClicavel) {
+      atualizarEAbrirCnj(event);
+    }
+  });
+
+  document.querySelectorAll("form").forEach(function (formulario) {
+    formulario.addEventListener("submit", atualizarEAbrirCnj);
+  });
+</script>
+
+</body>
+</html>
